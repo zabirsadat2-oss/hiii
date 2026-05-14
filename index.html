@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I'm Sorry, Bestie</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #fff0f5 0%, #ffe4e1 50%, #fff5ee 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #5a4a4a;
+        }
+
+        /* Floating Hearts Background */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: floatUp 8s infinite ease-in;
+            opacity: 0.6;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* Main Container */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        /* Header */
+        .header {
+            margin-bottom: 30px;
+            animation: fadeInDown 1.5s ease-out;
+        }
+
+        .header h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 3rem;
+            color: #ff6b8a;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(255, 107, 138, 0.2);
+        }
+
+        .header .subtitle {
+            font-size: 1.2rem;
+            color: #888;
+            font-weight: 600;
+        }
+
+        /* Letter Card */
+        .letter-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 40px rgba(255, 182, 193, 0.3);
+            margin-bottom: 30px;
+            animation: fadeInUp 2s ease-out 0.5s both;
+            border: 2px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .letter-card p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: #5a4a4a;
+        }
+
+        .highlight {
+            color: #ff6b8a;
+            font-weight: 700;
+        }
+
+        .emphasis {
+            background: linear-gradient(120deg, #ffd1dc 0%, #ffd1dc 100%);
+            background-repeat: no-repeat;
+            background-size: 100% 40%;
+            background-position: 0 88%;
+            padding: 0 4px;
+            font-weight: 700;
+        }
+
+        /* Interactive Section */
+        .interactive-section {
+            animation: fadeInUp 2s ease-out 1.5s both;
+        }
+
+        .question {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #ff6b8a;
+            margin-bottom: 25px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #ff6b8a, #ff8fa3);
+            color: white;
+            box-shadow: 0 5px 20px rgba(255, 107, 138, 0.4);
+        }
+
+        .btn-yes:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 30px rgba(255, 107, 138, 0.6);
+        }
+
+        .btn-no {
+            background: #f0f0f0;
+            color: #888;
+            transition: all 0.2s ease;
+        }
+
+        /* Virtual Hug Section */
+        .hug-section {
+            display: none;
+            margin-top: 30px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .hug-section.active {
+            display: block;
+        }
+
+        .hug-emoji {
+            font-size: 5rem;
+            animation: hugPulse 2s infinite ease-in-out;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        @keyframes hugPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .hug-message {
+            font-size: 1.3rem;
+            color: #ff6b8a;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        /* Reasons Cards */
+        .reasons {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .reason-card {
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 20px;
+            padding: 20px;
+            border-left: 5px solid #ff6b8a;
+            text-align: left;
+            animation: fadeInLeft 1s ease-out;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .reason-card:hover {
+            transform: translateX(10px);
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .reason-card .emoji {
+            font-size: 1.5rem;
+            margin-right: 10px;
+        }
+
+        .reason-card p {
+            display: inline;
+            font-size: 1rem;
+            color: #5a4a4a;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 40px;
+            font-size: 0.9rem;
+            color: #aaa;
+            animation: fadeIn 2s ease-out 3s both;
+        }
+
+        .floating-note {
+            position: fixed;
+            font-size: 2rem;
+            pointer-events: none;
+            animation: floatAway 3s ease-out forwards;
+            z-index: 100;
+        }
+
+        @keyframes floatAway {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) scale(1.5);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            .letter-card {
+                padding: 30px 20px;
+            }
+            .letter-card p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Hearts Background -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>I'm Sorry</h1>
+            <div class="subtitle">From your best friend who messed up</div>
+        </div>
+
+        <!-- Apology Letter -->
+        <div class="letter-card">
+            <p>Hey bestie,</p>
+            
+            <p>I've been thinking about what I said, and I feel terrible. When I told you that you <span class="highlight">"talk too much,"</span> I was careless with my words, and I hurt you. That was never, ever my intention.</p>
+            
+            <p>Here's what I should have said instead: <span class="emphasis">Your voice is one of my favorite sounds in the world.</span> The way you share your thoughts, your stories, your random observations — that's not "too much." That's you being your beautiful, vibrant, wonderful self.</p>
+            
+            <p>I love how you light up when you're excited about something. I love how you notice little things nobody else does. I love how talking to you feels like sunshine. The world isn't too much for you — <span class="emphasis">you make the world more interesting.</span></p>
+            
+            <p>I was wrong to make you feel like you need to be quieter or smaller. You deserve to take up space. You deserve to be heard. And I'm so sorry I made you feel otherwise, even for a second.</p>
+            
+            <p>You're my person. And I promise to be more careful with my words from now on. 💕</p>
+        </div>
+
+        <!-- Reasons Why Her Voice Matters -->
+        <div class="interactive-section">
+            <div class="reasons">
+                <div class="reason-card" style="animation-delay: 0.2s">
+                    <span class="emoji">🌸</span>
+                    <p>Your stories make ordinary days feel like adventures.</p>
+                </div>
+                <div class="reason-card" style="animation-delay: 0.4s">
+                    <span class="emoji">✨</span>
+                    <p>Your innocence is what makes you special.</p>
+                </div>
+                <div class="reason-card" style="animation-delay: 0.6s">
+                    <span class="emoji">🌈</span>
+                    <p>You see magic in things I would have missed.</p>
+                </div>
+                <div class="reason-card" style="animation-delay: 0.8s">
+                    <span class="emoji">💌</span>
+                    <p>When you talk, I feel like I matter enough to be trusted with your thoughts.</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 40px;">
+                <div class="question">Will you forgive me, bestie?</div>
+                <div class="button-group">
+                    <button class="btn btn-yes" onclick="showHug()">Yes, of course! 🤗</button>
+                    <button class="btn btn-no" id="noBtn" onmouseover="moveButton()" onclick="moveButton()">No... 😤</button>
+                </div>
+            </div>
+
+            <!-- Virtual Hug Reveal -->
+            <div class="hug-section" id="hugSection">
+                <span class="hug-emoji">🤗💖🤗</span>
+                <div class="hug-message">Thank you for being the best friend in the universe.<br>I don't deserve you, but I'm so grateful for you.</div>
+                <p style="color: #888; font-size: 0.95rem; margin-top: 10px;">
+                    P.S. — Talk my ear off anytime. I mean it. 🌷
+                </p>
+            </div>
+        </div>
+
+        <div class="footer">
+            Made with regret, love, and a whole lot of googling "how to apologize sincerely" 💝
+        </div>
+    </div>
+
+    <script>
+        // Generate floating hearts
+        function createHearts() {
+            const container = document.getElementById('heartsContainer');
+            const heartEmojis = ['💗', '💖', '💝', '💕', '🌸', '✨', '🦋'];
+            
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+                container.appendChild(heart);
+            }
+        }
+
+        // Show hug section
+        function showHug() {
+            const hugSection = document.getElementById('hugSection');
+            hugSection.classList.add('active');
+            createFloatingNotes();
+            
+            // Scroll to hug section smoothly
+            hugSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // Move the "No" button away playfully
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            const x = (Math.random() - 0.5) * 200;
+            const y = (Math.random() - 0.5) * 100;
+            btn.style.transform = `translate(${x}px, ${y}px)`;
+        }
+
+        // Create floating love notes on "Yes" click
+        function createFloatingNotes() {
+            const notes = ['💕', '🌷', '✨', '💖', '🤗', '🌸', '💝'];
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const note = document.createElement('div');
+                    note.className = 'floating-note';
+                    note.textContent = notes[Math.floor(Math.random() * notes.length)];
+                    note.style.left = Math.random() * window.innerWidth + 'px';
+                    note.style.top = window.innerHeight - 100 + 'px';
+                    document.body.appendChild(note);
+                    
+                    setTimeout(() => note.remove(), 3000);
+                }, i * 200);
+            }
+        }
+
+        // Initialize
+        createHearts();
+
+        // Add gentle parallax effect to hearts on mouse move
+        document.addEventListener('mousemove', (e) => {
+            const hearts = document.querySelectorAll('.heart');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            hearts.forEach((heart, index) => {
+                const speed = (index % 3 + 1) * 10;
+                heart.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
